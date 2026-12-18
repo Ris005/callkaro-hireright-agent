@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HireRight SDE Voice Agent</title>
+<meta name="description" content="Hindi + English SDE first-round screening voice agent for HireRight Tech, built on CallKaro AI by Rishu Anand.">
+<style>
+  :root { --bg:#fafaf7; --card:#ffffff; --line:#e4e2dc; --text:#1d1d1b; --muted:#6b6a65; --accent:#d9466b; --accent-soft:#fbe7ec; --ok:#1f8a5b; --warn:#b7791f; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#121214; --card:#1b1b1f; --line:#2c2c33; --text:#ecebe8; --muted:#9d9b95; --accent:#f06a8c; --accent-soft:#3a1f28; --ok:#46c08a; --warn:#e3a94b; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 40px 16px 64px; }
+  .tag { display:inline-block; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); background:var(--accent-soft); padding:4px 10px; border-radius:99px; }
+  h1 { font-size: clamp(28px, 5vw, 40px); line-height:1.15; margin:14px 0 8px; }
+  h2 { font-size: 22px; margin: 44px 0 6px; }
+  p.lead { color:var(--muted); font-size:18px; margin:0 0 18px; max-width: 720px; }
+  .sub { color:var(--muted); margin:0 0 16px; }
+  .meta { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+  .meta a, .meta span { font-size:14px; color:var(--text); text-decoration:none; border:1px solid var(--line); background:var(--card); padding:6px 12px; border-radius:8px; }
+  .meta a:hover { border-color: var(--accent); }
+  .flow { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; position:relative; }
+  .step b.n { display:inline-flex; width:28px; height:28px; border-radius:50%; align-items:center; justify-content:center; background:var(--accent); color:#fff; font-size:14px; margin-bottom:8px; }
+  .step h3 { margin:0 0 4px; font-size:17px; }
+  .step p { margin:0; color:var(--muted); font-size:14px; }
+  .grid2 { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+  .card h3 { margin:0 0 8px; font-size:16px; }
+  .card ul { margin:0; padding-left:18px; }
+  .card li { margin:4px 0; font-size:15px; }
+  .q { border-left:3px solid var(--accent); padding:2px 0 2px 12px; margin:12px 0; }
+  .q .f { color:var(--muted); font-size:14px; }
+  .tablewrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--card); }
+  table { border-collapse: collapse; width:100%; font-size:14px; min-width: 760px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-weight:600; }
+  tr:last-child td { border-bottom:0; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:99px; font-size:12px; font-weight:600; }
+  .sy { background:rgba(31,138,91,.14); color:var(--ok); }
+  .mb { background:rgba(183,121,31,.15); color:var(--warn); }
+  .cb { background:var(--accent-soft); color:var(--accent); }
+  .note { font-size:13px; color:var(--muted); margin-top:8px; }
+  footer { margin-top:56px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); padding-top:16px; }
+  code { font-size: 13px; background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">Forward Deployed Engineer · Round 2</span>
+  <h1>A voice agent that takes HireRight Tech's first SDE interview, in Hindi or English</h1>
+  <p class="lead">Built on CallKaro AI by Rishu Anand. The agent calls each applicant, confirms what HR already knows, fills the gaps, asks 3–5 technical questions with real follow-ups, and hands HR the data to shortlist without listening to the call.</p>
+  <div class="meta">
+    <span>Agent: <b>HireRight Tech - SDE Screening - Rishu Anand</b></span>
+    <a href="https://github.com/Ris005/callkaro-hireright-agent">Prompt, settings &amp; test plan on GitHub</a>
+  </div>
+
+  <h2>The call, in four steps</h2>
+  <p class="sub">One question at a time. It follows the applicant's language and never reads out an empty detail.</p>
+  <div class="flow">
+    <div class="step"><b class="n">1</b><h3>Confirm</h3><p>Introduces itself as an AI interviewer, checks it is the right person and a good time, then reconfirms each detail HR has.</p></div>
+    <div class="step"><b class="n">2</b><h3>Basics</h3><p>Asks only for what is missing: college, graduation year, city, current status, experience, notice period.</p></div>
+    <div class="step"><b class="n">3</b><h3>Technical</h3><p>3–5 questions picked by experience level, each with follow-ups built on what the applicant just said.</p></div>
+    <div class="step"><b class="n">4</b><h3>Close</h3><p>"You will be notified if you are selected for the second round." No promises, then it ends the call.</p></div>
+  </div>
+
+  <h2>Calls that don't go to plan</h2>
+  <div class="grid2">
+    <div class="card"><h3>Handled sensibly</h3><ul>
+      <li><b>Busy:</b> asks for a better time, confirms it once, ends the call. The time is saved for HR.</li>
+      <li><b>Wrong number:</b> apologises and shares nothing about the applicant.</li>
+      <li><b>Not interested:</b> asks the reason once, gently, then thanks them.</li>
+      <li><b>Family member answers:</b> asks once for a callback time.</li>
+      <li><b>Silence, bad line, stops midway:</b> checks once, then offers a callback.</li>
+    </ul></div>
+    <div class="card"><h3>Never</h3><ul>
+      <li>Reads out a blank detail, or words like "null".</li>
+      <li>Promises a job, a next round, or a result.</li>
+      <li>Says whether an answer was right, or teaches the answer.</li>
+      <li>Asks about age, religion, caste, marital status or health.</li>
+      <li>Makes the Hindi interview easier than the English one.</li>
+    </ul></div>
+  </div>
+
+  <h2>Question bank</h2>
+  <p class="sub">Freshers start with project and data structures; experienced applicants with project and backend. Follow-ups react to the answer.</p>
+  <div class="grid2">
+    <div class="card">
+      <div class="q">Tell me about one project you're proud of. What was your part?<div class="f">Why that database? Hardest bug? How many users?</div></div>
+      <div class="q">When would you use a hash map instead of an array?<div class="f">Lookup complexity, and when does it get slower?</div></div>
+      <div class="q">Two numbers in an array that add up to a target: explain the idea.<div class="f">Time complexity? Can you make it faster?</div></div>
+    </div>
+    <div class="card">
+      <div class="q">What is a database index, and when can one make things worse?<div class="f">Your API got slow. How would you find out why?</div></div>
+      <div class="q">What happens when you type a website address and press enter?<div class="f">Deeper on the part they explain least.</div></div>
+      <div class="q">A time you disagreed with a teammate on a technical decision.</div>
+    </div>
+  </div>
+
+  <h2>What HR gets after every call</h2>
+  <p class="sub">20 post-call fields, filled only from what the applicant said. Scores judge content, not accent or fluency. Example rows below are made up.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Applicant</th><th>Outcome</th><th>Lang</th><th>Grad · Exp · Notice</th><th>Tech score</th><th>Comms</th><th>Strength / concern</th><th>Recommend</th></tr></thead>
+      <tbody>
+        <tr><td>Aman Verma<br><span class="note">IIIT Nagpur · Nagpur</span></td><td>Interview completed</td><td>English</td><td>2026 · 0 yrs · After graduation</td><td>7/10</td><td>8/10</td><td>Clear on hash map trade-offs / unsure of worst-case lookup</td><td><span class="pill sy">Yes</span></td></tr>
+        <tr><td>Priya Sharma<br><span class="note">VIT Vellore · Bengaluru</span></td><td>Interview completed</td><td>Hindi</td><td>2023 · 2 yrs · 30 days</td><td>8/10</td><td>8/10</td><td>Explained index write cost with a real example / none</td><td><span class="pill sy">Strong yes</span></td></tr>
+        <tr><td>Rahul K<br><span class="note">NIT Trichy</span></td><td>Callback requested</td><td>Hinglish</td><td>– · – · –</td><td>–</td><td>–</td><td>Callback: tomorrow after 6 pm</td><td><span class="pill cb">Call back</span></td></tr>
+        <tr><td>Sneha P<br><span class="note">Pune</span></td><td>Partially completed</td><td>English</td><td>2025 · 0 yrs · Immediate</td><td>4/10</td><td>6/10</td><td>Good project story / could not explain complexity</td><td><span class="pill mb">Maybe</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Full list of fields: call outcome, callback time, not-interested reason, language, name, college, graduation year, city, current status, experience, notice period, details corrected, questions asked, project summary, tech stack, technical score, communication score, strengths, concerns, recommendation.</p>
+
+  <h2>Platform setup</h2>
+  <div class="grid2">
+    <div class="card"><h3>Voice &amp; language</h3><ul>
+      <li>ElevenLabs voice for Hindi and English</li>
+      <li>Sarvam speech-to-text for Hindi and Hinglish</li>
+      <li>Language switching on: Hindi and English, follows the applicant</li>
+      <li>Technical words stay in English in Hindi answers</li>
+    </ul></div>
+    <div class="card"><h3>Conversation</h3><ul>
+      <li>LLM <code>callkaro/arjuna-2.5</code>, temperature 0.3</li>
+      <li>Longer pause before replying, so people can think</li>
+      <li>End Call only after the closing line, or on wrong number / busy / not interested</li>
+      <li>Post-call analysis with <code>callkaro/krishna-2.5</code></li>
+    </ul></div>
+  </div>
+
+  <footer>Rishu Anand · CallKaro AI Forward Deployed Engineer assignment · Client scenario: HireRight Tech (fictional). Applicant rows are made-up examples, not real people.</footer>
+</main>
+</body>
+</html>
